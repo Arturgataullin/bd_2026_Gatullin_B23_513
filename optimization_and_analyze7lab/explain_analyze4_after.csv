@@ -1,0 +1,16 @@
+EXPLAIN
+"-> Sort: rs.first_round_start, s.session_id  (actual time=0.557..0.559 rows=51 loops=1)
+    -> Stream results  (cost=574 rows=2850) (actual time=0.28..0.526 rows=51 loops=1)
+        -> Nested loop left join  (cost=574 rows=2850) (actual time=0.273..0.499 rows=51 loops=1)
+            -> Filter: (sessions.session_id is null)  (cost=47.2 rows=95) (actual time=0.0695..0.267 rows=51 loops=1)
+                -> Nested loop left join  (cost=47.2 rows=95) (actual time=0.0691..0.261 rows=97 loops=1)
+                    -> Nested loop inner join  (cost=14 rows=95) (actual time=0.0593..0.119 rows=97 loops=1)
+                        -> Covering index scan on gt using uq_game_types_name  (cost=1.45 rows=12) (actual time=0.0319..0.0353 rows=12 loops=1)
+                        -> Covering index lookup on s using fk_sessions_game_type (game_type_id=gt.game_type_id)  (cost=0.319 rows=7.92) (actual time=0.00399..0.00639 rows=8.08 loops=12)
+                    -> Filter: ((sessions.ends_at is not null) and (sessions.ends_at <= <cache>(now())))  (cost=0.251 rows=1) (actual time=0.00132..0.00136 rows=0.474 loops=97)
+                        -> Single-row index lookup on sessions using PRIMARY (session_id=s.session_id)  (cost=0.251 rows=1) (actual time=0.00112..0.00115 rows=1 loops=97)
+            -> Index lookup on rs using <auto_key0> (session_id=s.session_id)  (cost=36.1..38.4 rows=10.2) (actual time=0.00434..0.00436 rows=0.0588 loops=51)
+                -> Materialize CTE round_stats  (cost=35.9..35.9 rows=30) (actual time=0.199..0.199 rows=30 loops=1)
+                    -> Group aggregate: max((case when ((r.ends_at is not null) and (r.ends_at <= now())) then r.round_number end)), min((case when ((r.starts_at <= now()) and ((r.ends_at is null) or (r.ends_at > now()))) then r.starts_at end)), min(r.starts_at)  (cost=32.9 rows=30) (actual time=0.0604..0.161 rows=30 loops=1)
+                        -> Covering index scan on r using idx_rounds_session_cover  (cost=16.6 rows=163) (actual time=0.0432..0.064 rows=163 loops=1)
+"

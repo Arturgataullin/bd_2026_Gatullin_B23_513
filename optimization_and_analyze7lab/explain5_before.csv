@@ -1,0 +1,16 @@
+id,select_type,table,partitions,type,possible_keys,key,key_len,ref,rows,filtered,Extra
+1,PRIMARY,<derived2>,NULL,ALL,NULL,NULL,NULL,NULL,48,100.00,"Using filesort"
+2,DERIVED,<derived3>,NULL,ALL,NULL,NULL,NULL,NULL,48,100.00,"Using filesort"
+3,DERIVED,<derived5>,NULL,ALL,NULL,NULL,NULL,NULL,3,100.00,"Using temporary"
+3,DERIVED,<derived9>,NULL,ALL,NULL,NULL,NULL,NULL,3,100.00,"Using join buffer (hash join)"
+3,DERIVED,<derived13>,NULL,ref,<auto_key0>,<auto_key0>,14,"func,s.slot_idx",5,100.00,"Using where"
+13,DERIVED,<derived14>,NULL,ALL,NULL,NULL,NULL,NULL,31,100.00,"Using temporary; Using filesort"
+13,DERIVED,r,NULL,ref,uq_rounds_session_round_number,uq_rounds_session_round_number,8,slr.session_id,5,11.11,"Using where"
+13,DERIVED,p,NULL,ref,"uq_participants_session_player,fk_participants_joined_round",uq_participants_session_player,8,slr.session_id,2,100.00,"Using where"
+13,DERIVED,jr,NULL,eq_ref,PRIMARY,PRIMARY,8,casino.p.joined_round_id,1,100.00,NULL
+13,DERIVED,lr,NULL,eq_ref,PRIMARY,PRIMARY,8,casino.p.left_round_id,1,100.00,"Using where"
+14,DERIVED,rounds,NULL,range,uq_rounds_session_round_number,uq_rounds_session_round_number,8,NULL,31,100.00,"Using index for group-by"
+9,DERIVED,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,"No tables used"
+10,UNION,slots,NULL,ALL,NULL,NULL,NULL,NULL,2,50.00,"Recursive; Using where"
+5,DERIVED,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,"No tables used"
+6,UNION,weekdays,NULL,ALL,NULL,NULL,NULL,NULL,2,50.00,"Recursive; Using where"
